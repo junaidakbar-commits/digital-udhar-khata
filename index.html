@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Udhar Khata — اکاؤنٹ اور ڈیٹا ڈیلیٹ کرنے کی درخواست</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.7;
+    }
+    .card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+      color: #0f172a;
+    }
+    .meta {
+      color: #4b5563;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    input, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1e40af;
+    }
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-right: 4px solid #1d4ed8;
+      font-size: 14px;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Digital Udhar Khata — اکاؤنٹ اور ڈیٹا حذف کرنے کا طریقہ</h1>
+    <div class="meta">
+      <strong>ایپ:</strong> Digital Udhar Khata &nbsp;|&nbsp;
+      <strong>ڈویلپر:</strong> Junaid Akbar Naji
+    </div>
+
+    <p>
+      اگر آپ اپنا <strong>Google Sign-In</strong> اکاؤنٹ اور اس سے منسلک کھاتہ/ریکارڈ ڈیٹا حذف کروانا چاہتے ہیں تو نیچے دیے گئے مراحل پر عمل کریں:
+    </p>
+    <ol>
+      <li>اپنا رجسٹرڈ Gmail ایڈریس درج کریں (جس سے آپ نے ایپ میں سائن ان کیا تھا)۔</li>
+      <li>بٹن دبانے پر آپ کا ای میل کلائنٹ کھل جائے گا؛ درخواست بھیج دیں۔</li>
+      <li>تصدیق کے بعد اکاؤنٹ اور متعلقہ کلاؤڈ/کھاتہ ریکارڈ 7 کاروباری دنوں کے اندر حذف کر دیے جائیں گے۔</li>
+    </ol>
+
+    <form onsubmit="sendDeletionRequest(event)">
+      <label for="email">آپ کا Gmail ایڈریس</label>
+      <input id="email" type="email" required placeholder="example@gmail.com" />
+
+      <label for="reason">مزید تفصیل (اختیاری)</label>
+      <textarea id="reason" rows="3" placeholder="مثال: میرا اکاؤنٹ اور کھاتہ ڈیٹا مکمل ڈیلیٹ کر دیں"></textarea>
+
+      <button type="submit">ای میل کے ذریعے ڈیلیٹ کی درخواست بھیجیں</button>
+    </form>
+
+    <div class="note">
+      <strong>ڈیٹا کی تفصیل:</strong> حذف ہونے والے ڈیٹا میں اکاؤنٹ کی بنیادی شناخت اور صارف کے محفوظ کردہ کھاتہ اندراجات شامل ہیں۔ اگر کسی قانونی یا ٹیکس ریکارڈ کی ضرورت ہو تو اس کی مدت الگ سے بتائی جائے گی۔ براہِ راست رابطہ: <strong>junaidakbarsaqy@gmail.com</strong>
+    </div>
+  </div>
+
+  <script>
+    function sendDeletionRequest(e) {
+      e.preventDefault();
+      const userEmail = document.getElementById("email").value.trim();
+      const reason = document.getElementById("reason").value.trim();
+      const supportEmail = "junaidakbarsaqy@gmail.com";
+      const subject = encodeURIComponent("Delete Account Request - Digital Udhar Khata");
+      const body = encodeURIComponent(
+        `App: Digital Udhar Khata\nUser Email: ${userEmail}\nDetails: ${reason || "Please delete my account and associated data."}`
+      );
+      window.location.href = `mailto:${supportEmail}?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
